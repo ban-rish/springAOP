@@ -1,6 +1,7 @@
 package com.spring.aop.springAOP;
 
 import com.spring.aop.springAOP.exampleAOP.business.BusinessService1;
+import com.spring.aop.springAOP.exampleAOP.business.BusinessService2;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,9 @@ public class SpringAopApplication implements CommandLineRunner {
 	@Autowired
 	private BusinessService1 businessService1;
 
+	@Autowired
+	private BusinessService2 businessService2;
+
 	public static void main(String[] args) {
 		SpringApplication.run(SpringAopApplication.class, args);
 	}
@@ -25,6 +29,7 @@ public class SpringAopApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) {
 		logger.info("Max Value is {}", businessService1.calculateMax());
+		logger.info("Min Value is {}", businessService2.calculateMin());
 		logger.info("Exception thrown is {}", businessService1.throwException());
 	}
 }

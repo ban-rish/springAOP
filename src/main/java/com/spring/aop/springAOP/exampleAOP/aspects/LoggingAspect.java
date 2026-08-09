@@ -18,7 +18,7 @@ public class LoggingAspect {
         logger.info("LoggingAspect BEAN CREATED");
     }
 
-    @Before("execution(* com.spring.aop.springAOP.exampleAOP.business.BusinessService1.calculateMax(..))")
+    @Before("com.spring.aop.springAOP.exampleAOP.aspects.CommonPointcutConfiguration.businessAndDataPackageCommonConfig()")
     public void logMethodCallBefore(JoinPoint joinPoint){
         logger.info("Before Aspect - Method called is - {}",joinPoint);
         logger.info(joinPoint.getSignature().getName());
@@ -26,19 +26,19 @@ public class LoggingAspect {
     }
 
     @AfterThrowing(
-            pointcut = "execution(* com.spring.aop.springAOP.exampleAOP.business.*.*(..))",
+            pointcut = "com.spring.aop.springAOP.exampleAOP.aspects.CommonPointcutConfiguration.businessPackageCommonConfig()",
             throwing = "exception")
     public void logMethodCallAfterException(JoinPoint joinPoint, Exception exception){
         logger.info("AfterThrowing Aspect - Method called is - {} throw an exception - {} ", joinPoint, exception.getMessage());
     }
 
-    @After("execution(* com.spring.aop.springAOP.exampleAOP.*.*.*(..))")
+    @After("com.spring.aop.springAOP.exampleAOP.aspects.CommonPointcutConfiguration.allCommonConfigUsingBean()")
     public void logMethodCallAfter(JoinPoint joinPoint){
         logger.info("After Aspect - Method called is - {} executed successfully",joinPoint);
     }
 
     @AfterReturning(
-            pointcut = "execution(* com.spring.aop.springAOP.exampleAOP.*.*.*(..))",
+            pointcut = "com.spring.aop.springAOP.exampleAOP.aspects.CommonPointcutConfiguration.dataPackageCommonConfig()",
             returning = "resultValue")
     public void logMethodCallAfterSuccessfulExecution(JoinPoint joinPoint, Object resultValue){
         logger.info("AfterReturning Aspect - Method called is - {} returns - {} ", joinPoint, resultValue);
